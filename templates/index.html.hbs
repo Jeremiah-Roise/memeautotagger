@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hollow Knight Image</title>
+		<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js"></script>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+			body {
+				font-family: 'JetBrains Mono', monospace;
+			}
+			h2 {
+				font-family: 'Playfair Display', serif;
+			}
+			h1 {
+				font-family: 'Playfair Display', serif;
+			}
+		</style>
+    </head>
+    <body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col items-center justify-center p-8">
+		<div style="padding-left: 10px; padding-right: 10px;">
+			<input class="bg-gray-800 text-gray-100 font-mono p-2 rounded border border-gray-600 focus:outline-none focus:ring-2 focus:ring-amber-500" name="search_entry" type="text" id="search-bar" placeholder="Search..." style="width: 100%; padding: 10px; margin-bottom: 10px;"
+			hx-post="/api/search"
+			hx-target="#search-result"
+			hx-swap="innerHTML"
+			>
+			<div id='search-result'>
+			</div>
+		</div>
+    </body>
+</html>

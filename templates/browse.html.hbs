@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hollow Knight Image Browser</title>
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.6/dist/htmx.min.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+            body {
+                font-family: 'JetBrains Mono', monospace;
+            }
+            h2 {
+                font-family: 'JetBrains Mono', monospace;
+            }
+            h1 {
+                font-family: 'JetBrains Mono', monospace;
+            }
+        </style>
+    </head>
+    <body class="bg-zinc-900 text-gray-100 min-h-screen flex flex-col items-center justify-center p-8">
+        <div class="w-full max-w-6xl">
+            <h1 class="text-4xl font-bold text-amber-500 text-center mb-8">/Browse\</h1>
+            
+            <div class="mb-8">
+                <input 
+                    class="bg-gray-800 text-gray-100 font-mono p-2 border border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500 w-full p-4 mb-4"
+                    name="search_entry" 
+                    type="text" 
+                    id="search-bar" 
+                    placeholder="Search images..."
+                    hx-post="/api/search"
+                    hx-target="#image-grid"
+                    hx-swap="innerHTML"
+                    hx-trigger="keyup changed delay:300ms"
+                >
+            </div>
+
+            <table id="items" >
+				<tbody>
+					<tr hx-get="/browse/0" hx-swap="outerHTML" hx-trigger="revealed"></tr>
+				</tbody>
+            </table>
+        </div>
+    </body>
+</html>
